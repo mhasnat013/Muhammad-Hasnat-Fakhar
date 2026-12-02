@@ -1,0 +1,10 @@
+[perf] threads=1 scale=1 rows=400 total=647.1 serial=173.6 parallel=473.5 checksum=97112346 correct=YES
+csv,1,1,647.06,173.56,473.50
+[perf] threads=2 scale=1 rows=400 total=372.7 serial=163.4 parallel=209.2 checksum=97112346 correct=YES
+csv,2,1,372.66,163.44,209.22
+[perf] threads=4 scale=1 rows=400 total=288.2 serial=166.9 parallel=121.3 checksum=97112346 correct=YES
+csv,4,1,288.24,166.93,121.31
+[perf] threads=8 scale=1 rows=400 total=311.6 serial=173.8 parallel=137.8 checksum=97112346 correct=YES
+csv,8,1,311.56,173.80,137.76
+[perf] threads=16 scale=1 rows=400 total=295.6 serial=165.5 parallel=130.1 checksum=97112346 correct=YES
+csv,16,1,295.61,165.49,130.11
