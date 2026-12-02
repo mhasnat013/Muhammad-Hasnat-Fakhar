@@ -1,0 +1,3 @@
+threads=4 n=20000000 reps=3 serial=55.8 ms
+[data-parallel] correct=YES avg_time=36.42 ms speedup=1.53
+[task-parallel] correct=YES avg_time=70.42 ms speedup=0.79

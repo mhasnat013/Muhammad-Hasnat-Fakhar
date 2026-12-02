@@ -1,0 +1,3 @@
+n=2^22 threads=4 sequential=23.52 ms
+[hillis-steele] correct=YES time=360.14 ms additions=92274688 steps=22
+[blelloch     ] correct=YES time=31.34 ms additions=8388606 steps=44
