@@ -1,0 +1,62 @@
+=== Task 1: Thread indices (ILGPU, CPU accelerator) ===
+dotnet --version: 8.0.428
+NOTE: this machine has no NVIDIA GPU; ILGPU runs on its CPU accelerator
+(MaxNumThreadsPerGroup = 16, warp size = 4 - see Task 2). Configs with more
+than 16 threads per block cannot launch on this accelerator.
+
+--- Config: 3 4 (blocks x threads) - second run ---
+device: CPUAccelerator (CPU)
+warp size: 4
+launch: 3 blocks x 4 threads = 12 threads
+block 0 thread 0 -> global  0 (warp 0)
+block 0 thread 1 -> global  1 (warp 0)
+block 0 thread 2 -> global  2 (warp 0)
+block 0 thread 3 -> global  3 (warp 0)
+block 1 thread 0 -> global  4 (warp 0)
+block 1 thread 1 -> global  5 (warp 0)
+block 1 thread 2 -> global  6 (warp 0)
+block 1 thread 3 -> global  7 (warp 0)
+block 2 thread 0 -> global  8 (warp 0)
+block 2 thread 1 -> global  9 (warp 0)
+block 2 thread 2 -> global 10 (warp 0)
+block 2 thread 3 -> global 11 (warp 0)
+
+--- Config: 2 8 (blocks x threads) - second run ---
+device: CPUAccelerator (CPU)
+warp size: 4
+launch: 2 blocks x 8 threads = 16 threads
+block 0 thread 0 -> global  0 (warp 0)
+block 0 thread 1 -> global  1 (warp 0)
+block 0 thread 2 -> global  2 (warp 0)
+block 0 thread 3 -> global  3 (warp 0)
+block 0 thread 4 -> global  4 (warp 1)
+block 0 thread 5 -> global  5 (warp 1)
+block 0 thread 6 -> global  6 (warp 1)
+block 0 thread 7 -> global  7 (warp 1)
+block 1 thread 0 -> global  8 (warp 0)
+block 1 thread 1 -> global  9 (warp 0)
+block 1 thread 2 -> global 10 (warp 0)
+block 1 thread 3 -> global 11 (warp 0)
+block 1 thread 4 -> global 12 (warp 1)
+block 1 thread 5 -> global 13 (warp 1)
+block 1 thread 6 -> global 14 (warp 1)
+block 1 thread 7 -> global 15 (warp 1)
+
+--- Config: 1 40 (blocks x threads) - second run ---
+device: CPUAccelerator (CPU)
+warp size: 4
+launch: 1 blocks x 40 threads = 40 threads
+Unhandled exception. System.ArgumentOutOfRangeException: Invalid group dimensions (40, 1, 1) (exceeds maximum (16, 16, 16)) (Parameter 'groupDim')
+   at ILGPULauncher(Kernel, AcceleratorStream, KernelConfig, ArrayView`1, ArrayView`1, ArrayView`1)
+   at ILGPU.Runtime.KernelLoaders.<>c__DisplayClass35_0`3.<LoadStreamKernel>b__0(KernelConfig config, T1 param1, T2 param2, T3 param3)
+   at Program.<Main>$(String[] args) in /home/hatch/workspace/pdc-lab13/Task1-ThreadIndex/Program.cs:line 32
+
+--- Config: 4 32 (blocks x threads) - second run ---
+device: CPUAccelerator (CPU)
+warp size: 4
+launch: 4 blocks x 32 threads = 128 threads
+Unhandled exception. System.ArgumentOutOfRangeException: Invalid group dimensions (32, 1, 1) (exceeds maximum (16, 16, 16)) (Parameter 'groupDim')
+   at ILGPULauncher(Kernel, AcceleratorStream, KernelConfig, ArrayView`1, ArrayView`1, ArrayView`1)
+   at ILGPU.Runtime.KernelLoaders.<>c__DisplayClass35_0`3.<LoadStreamKernel>b__0(KernelConfig config, T1 param1, T2 param2, T3 param3)
+   at Program.<Main>$(String[] args) in /home/hatch/workspace/pdc-lab13/Task1-ThreadIndex/Program.cs:line 32
+

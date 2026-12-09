@@ -1,0 +1,50 @@
+=== Task 3: Vector addition (ILGPU, CPU accelerator) ===
+dotnet --version: 8.0.428
+NOTE: sheet uses 256 threads/block; CPU accelerator max is 16 threads/group
+(MaxNumThreadsPerGroup = 16, see Task 2), so Threads = 16 here. Kernel, timing
+and output format are otherwise exactly as in the sheet. Each size run twice;
+the second run of each size is recorded below.
+
+--- N=1048576 (second run) ---
+device: CPUAccelerator (CPU)
+[vecadd] n=1048576 threads/block=16 blocks=65536 correct=YES (mismatches=0)
+ H2D :   67.165 ms
+ kernel : 13791.886 ms
+ D2H :   18.935 ms
+ CPU :    5.009 ms
+ GPU total (copies + kernel): 13877.986 ms
+ effective kernel bandwidth : 0.0 GB/s
+
+--- N=4194304 (second run) ---
+device: CPUAccelerator (CPU)
+[vecadd] n=4194304 threads/block=16 blocks=262144 correct=YES (mismatches=0)
+ H2D :  167.879 ms
+ kernel : 52112.632 ms
+ D2H :  178.139 ms
+ CPU :   14.594 ms
+ GPU total (copies + kernel): 52458.650 ms
+ effective kernel bandwidth : 0.0 GB/s
+
+--- N=16777216 (second run) ---
+device: CPUAccelerator (CPU)
+[vecadd] n=16777216 threads/block=16 blocks=1048576 correct=YES (mismatches=0)
+ H2D :  224.001 ms
+ kernel : 147833.621 ms
+ D2H :  227.319 ms
+ CPU :  110.447 ms
+ GPU total (copies + kernel): 148284.942 ms
+ effective kernel bandwidth : 0.0 GB/s
+
+
+[H2D rate for N=16777216] H2D transfer rate = (2*N*4 bytes) / (224.001 ms) = 0.60 GB/s; effective kernel bandwidth = 0.0 GB/s (as printed above)
+
+--- N=33554432 (second run) ---
+device: CPUAccelerator (CPU)
+[vecadd] n=33554432 threads/block=16 blocks=2097152 correct=YES (mismatches=0)
+ H2D :  309.747 ms
+ kernel : 295230.046 ms
+ D2H :  290.848 ms
+ CPU :  207.863 ms
+ GPU total (copies + kernel): 295830.640 ms
+ effective kernel bandwidth : 0.0 GB/s
+

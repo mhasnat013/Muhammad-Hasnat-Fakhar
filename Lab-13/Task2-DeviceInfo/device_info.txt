@@ -1,0 +1,35 @@
+Available devices:
+ CPUAccelerator (CPU)
+
+Device: CPUAccelerator (CPU)
+
+[Memory hierarchy]
+global memory (Accelerator.MemorySize)            : 9223372036854775807 bytes (8796093022208.0 MiB)
+shared memory per group (Accelerator.MaxSharedMemoryPerGroup) : 2147483647 bytes (2097152.0 KiB)
+constant memory (Accelerator.MaxConstantMemory)   : 2147483647 bytes (2097152.0 KiB)
+
+[Execution resources]
+multiprocessors : 1
+warp size : 4
+max threads per group : 16
+max group size (x,y,z) : (16, 16, 16)
+max grid size (x,y,z) : (2147483647, 65535, 65535)
+max threads per multiprocessor : 16
+max threads total : 16
+note: on the CPU accelerator MemorySize/MaxSharedMemoryPerGroup/MaxConstantMemory
+report host sentinel values (long/int MaxValue), not physical GPU memory;
+the CPU accelerator has no dedicated GPU memory, registers or L2 to report.
+registers and L2 size are not exposed by ILGPU
+(use nvidia-smi -q or the vendor data sheet for those)
+nvidia-smi: not available on this machine (command not found, no NVIDIA GPU/driver)
+
+[CPU side - this machine]
+lscpu model name : AMD EPYC 9D25 126-Core Processor
+lscpu L1d cache  : 96 KiB (2 instances)
+lscpu L1i cache  : 64 KiB (2 instances)
+lscpu L2 cache   : 2 MiB (2 instances)
+lscpu L3 cache   : 32 MiB (1 instance)
+free -h total RAM: 7.8Gi
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       7.1Gi       243Mi       190Mi       922Mi       706Mi
+Swap:          1.0Gi       451Mi       572Mi

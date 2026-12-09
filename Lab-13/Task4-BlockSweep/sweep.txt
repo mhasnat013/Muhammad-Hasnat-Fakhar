@@ -1,0 +1,39 @@
+=== Task 4: Block-size sweep (ILGPU, CPU accelerator) ===
+dotnet --version: 8.0.428
+NOTE: sheet sweeps {32,128,256,512,1024} at N=16777216, Reps=100, but the CPU
+accelerator caps a group at 16 threads (MaxNumThreadsPerGroup=16); every sheet
+size fails with: NotSupportedException: Not supported total group size. The total
+group size must be <= the number of available threads (16). Sweep below uses the
+runnable sizes {1,2,4,8,16}. N is 1048576 and Reps is 2 (a launch costs
+~140-210 us per group on this accelerator, so N=16777216 x Reps=100 would take
+many hours). Kernel, timing and output format are otherwise as in the sheet.
+Program run twice; the second run is recorded below.
+
+--- second run ---
+device: CPUAccelerator, n=1048576, 2 launches per block size
+csv,block_size,grid_size,kernel_ms,bandwidth_GBps,correct
+csv,1,1048576,1036.1034,0.0,YES
+csv,2,524288,3231.7002,0.0,YES
+csv,4,262144,7818.1628,0.0,YES
+csv,8,131072,8350.0195,0.0,YES
+csv,16,65536,9239.1146,0.0,YES
+
+--- repeatability check (third run, same binary, recorded for the report) ---
+device: CPUAccelerator, n=1048576, 2 launches per block size
+# csv,block_size,grid_size,kernel_ms,bandwidth_GBps,correct
+# csv,1,1048576,1048.7169,0.0,YES
+# csv,2,524288,2657.3827,0.0,YES
+# csv,4,262144,7790.4760,0.0,YES
+# csv,8,131072,8955.1714,0.0,YES
+# csv,16,65536,8682.1828,0.0,YES
+[note] The inverted trend (1 thread/block fastest, 16 slowest) reproduces:
+run 2: 1036.1 / 3231.7 / 7818.2 / 8350.0 / 9239.1 ms; run 3: 1048.7 / 2657.4 /
+7790.5 / 8955.2 / 8682.2 ms. Best block size = 1, slowest = 16 in the recorded
+run (9239.1146 / 1036.1034 = 8.92x). Bandwidth prints 0.0 GB/s for every size
+because 3*N*4 bytes / ~1000-9000 ms is 0.001-0.012 GB/s, which rounds to 0.0 at F1.
+[correction] The header note above estimated "~140-210 us per group" from Task 3's
+single-launch times. Task 4's warm-up launch excludes the one-time ILGPU kernel
+compilation that Task 3's first (and only) timed launch includes, so that estimate
+was wrong: per-launch execution here is ~1.0 us/group at 1 thread/block but
+~141 us/group at 16 threads/block - the CPU accelerator gets slower per group as
+threads-per-group grow, which is why the sweep inverts versus a real GPU.
