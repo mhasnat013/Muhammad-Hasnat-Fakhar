@@ -1,0 +1,10 @@
+N=64 TILE=8 max_err=0.00e+00 correct=YES
+N=64 TILE=16 max_err=0.00e+00 correct=YES
+N=64 TILE=32 max_err=0.00e+00 correct=YES
+N=100 TILE=8 max_err=0.00e+00 correct=YES
+N=100 TILE=16 max_err=0.00e+00 correct=YES
+N=100 TILE=32 max_err=0.00e+00 correct=YES
+N=257 TILE=8 max_err=0.00e+00 correct=YES
+N=257 TILE=16 max_err=0.00e+00 correct=YES
+N=257 TILE=32 max_err=0.00e+00 correct=YES
+N=1000 TILE=16 (not a multiple: 1000/16=62.5) bad=0 correct=YES

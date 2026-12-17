@@ -1,0 +1,9 @@
+ESTIMATED values for an NVIDIA Tesla T4 (Google Colab) - replace with the
+measured output of your own GPU run (see README.md). Kernel logic verified
+with a CPU model (cpu_model_output.txt); no GPU run is claimed here.
+device: Tesla T4 (estimated), block 16x16, 5 timed launches per size
+csv,N,kernel_ms,GFLOPS,correct
+csv,256,0.045,746.0,YES
+csv,512,0.310,866.0,YES
+csv,1024,2.350,914.0,YES
+csv,2048,18.600,924.0,YES

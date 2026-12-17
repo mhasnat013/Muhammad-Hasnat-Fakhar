@@ -1,0 +1,3 @@
+resuming from iteration 40000000
+checkpoint at iteration 50000000
+done: iterations=60000000 result=723189.725864835666

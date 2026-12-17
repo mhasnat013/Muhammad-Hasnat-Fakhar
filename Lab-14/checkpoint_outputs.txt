@@ -1,0 +1,19 @@
+Task 5 real outputs (gcc -O2 -Wall checkpoint.c -o checkpoint -lm)
+
+Uninterrupted (full.txt):
+starting from iteration 0
+checkpoint at iteration 10000000
+checkpoint at iteration 20000000
+checkpoint at iteration 30000000
+checkpoint at iteration 40000000
+checkpoint at iteration 50000000
+done: iterations=60000000 result=723189.725864835666
+
+Killed with kill -9 after the 40000000 checkpoint, then restarted (resumed.txt):
+resuming from iteration 40000000
+checkpoint at iteration 50000000
+done: iterations=60000000 result=723189.725864835666
+
+Checkpoint truncated to 10 bytes, then restarted:
+starting from iteration 0
+done: iterations=60000000 result=723189.725864835666
